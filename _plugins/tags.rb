@@ -171,7 +171,7 @@ module Computaria
 
 
 
-              rendered = Liquid::Template.parse(converter.convert("""
+              rendered = converter.convert(Liquid::Template.parse("""
 {% raw %}
 \`\`\`#{@lang}
 #{code}
@@ -179,7 +179,7 @@ module Computaria
 {% endraw %}
 
 #{code}
-              """)).render(context)
+              """).render(context))
 
               rendered
             end
